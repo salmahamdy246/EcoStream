@@ -1,3 +1,6 @@
 confluent-kafka
 pyyaml
 python-dotenv
+streamlit>=1.50
+pandas
+plotly
