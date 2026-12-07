@@ -1,0 +1,11 @@
+facility:
+  id: FAC-001
+  name: Demo Commercial Building
+  floor_area_m2: 5000
+tariff:                         # PLACEHOLDER: replace with researched value
+  currency: EGP
+  energy_cost_per_kwh: 2.0
+emissions:                      # PLACEHOLDER: replace with researched value
+  grid_kg_co2_per_kwh: 0.45
+gold:
+  window_minutes: 15            # simulated minutes per aggregation window

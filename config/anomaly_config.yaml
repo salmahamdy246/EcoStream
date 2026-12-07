@@ -1,0 +1,38 @@
+# Must match the simulator: local = UTC+2, open 08:00-18:00
+utc_offset_hours: 2
+operating_hours: {open: 8, close: 18}
+
+zones:
+  HVAC:
+    operating_kw: 55
+    off_hours_kw: 12
+    temp_ref_c: 24
+    temp_sensitivity_kw_per_c: 4
+    off_hours_alert_kw: 25
+    efficiency_ratio_alert: 1.12
+    efficiency_ratio_clamp: 1.3
+    efficiency_ema_alpha: 0.15
+  Lighting:    {operating_kw: 38, off_hours_kw: 6,  tolerance: 1.25}
+  Elevators:   {operating_kw: 22, off_hours_kw: 2,  tolerance: 1.8}
+  Server Room: {operating_kw: 45, off_hours_kw: 45, tolerance: 1.25}
+
+spike: {window: 30, min_history: 10, ratio: 1.5, z_score: 4.0, min_std_fraction: 0.02, rebaseline_after: 5}
+solar: {peak_kw: 60, typical_cloud_factor: 0.85, failure_fraction: 0.4, min_expected_kw: 15}
+severity: {medium_kw: 10, high_kw: 25}
+
+incident_rules:            # open after N active readings, close after M quiet ones
+  off_hours_hvac:         {open_after: 3, close_after: 5}
+  power_spike:            {open_after: 1, close_after: 4}
+  abnormal_baseline:      {open_after: 3, close_after: 5}
+  equipment_inefficiency: {open_after: 3, close_after: 5}
+  solar_failure:          {open_after: 3, close_after: 5}
+
+validation:                # [min, max]
+  power_kw: [0, 500]
+  energy_kwh: [0, 100]
+  voltage: [180, 260]
+  current: [0, 1000]
+  temperature: [-10, 60]
+  solar_generation_kw: [0, 500]
+  generation_kw: [0, 500]
+  humidity: [0, 100]
