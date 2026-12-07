@@ -49,7 +49,7 @@ def make_producer():
         "acks": "all",
         "enable.idempotence": True,
         "linger.ms": 20,
-        "message.timeout.ms": 20000,
+        "message.timeout.ms": 120000,
         "error_cb": on_error,
     })
 
